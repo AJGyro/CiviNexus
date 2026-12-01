@@ -25,11 +25,13 @@ import {
   Menu,
   X,
   Shield,
+  Server,
 } from 'lucide-react';
 import { useCivic } from '../context/CivicContext';
 import { HonestyBanner } from '../components/HonestyBadge';
 import AddPanchayatModal from '../components/AddPanchayatModal';
 import GuidedDemoModal from '../components/GuidedDemoModal';
+import MobileServerModal from '../components/MobileServerModal';
 
 export default function DashboardLayout() {
   const {
@@ -50,6 +52,7 @@ export default function DashboardLayout() {
   } = useCivic();
 
   const [mobileNav, setMobileNav] = useState(false);
+  const [serverModalOpen, setServerModalOpen] = useState(false);
 
   const navGroups = [
     {
@@ -260,6 +263,15 @@ export default function DashboardLayout() {
               </select>
 
               <button
+                onClick={() => setServerModalOpen(true)}
+                className="btn-secondary text-xs py-1.5 px-2.5 inline-flex items-center gap-1"
+                title="Mobile Backend URL"
+              >
+                <Server className="w-3.5 h-3.5" />
+                <span className="hidden xl:inline">Server</span>
+              </button>
+
+              <button
                 onClick={handleResetDemo}
                 className="btn-secondary text-xs py-1.5 px-2.5 inline-flex items-center gap-1"
                 title="Reset Demo Database"
@@ -271,17 +283,45 @@ export default function DashboardLayout() {
           </div>
         </header>
 
-        <main className="flex-1 p-4 lg:p-6 max-w-[1600px] w-full mx-auto space-y-5">
+        <main className="flex-1 p-4 pb-20 lg:pb-6 lg:p-6 max-w-[1600px] w-full mx-auto space-y-5">
           <HonestyBanner />
 
           {backendError && (
             <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800">
-              <strong>Backend Connection Error:</strong> {backendError}. Ensure FastAPI is running on port 8000 (`uvicorn backend.main:app --reload`).
+              <strong>Backend Connection Error:</strong> {backendError}. Ensure FastAPI is running on port 8000 (`uvicorn backend.main:app --host 0.0.0.0 --port 8000`).
             </div>
           )}
 
           <Outlet />
         </main>
+
+        {/* Mobile Bottom Navigation Bar */}
+        <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 grid grid-cols-5 text-[10px] font-semibold">
+          {[
+            { to: '/', label: 'Overview', icon: LayoutDashboard },
+            { to: '/citizen', label: 'Report', icon: Users },
+            { to: '/map', label: 'Map', icon: Map },
+            { to: '/evidence', label: 'Verify', icon: ShieldCheck },
+            { to: '/contacts', label: 'SOS', icon: Phone },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            return (
+              <NavLink
+                key={tab.to}
+                to={tab.to}
+                end={tab.to === '/'}
+                className={({ isActive }) =>
+                  `flex flex-col items-center justify-center py-2 gap-0.5 ${
+                    isActive ? 'text-civic-600 bg-civic-50/50' : 'text-slate-500'
+                  }`
+                }
+              >
+                <Icon className="w-4 h-4" />
+                <span>{tab.label}</span>
+              </NavLink>
+            );
+          })}
+        </nav>
       </div>
 
       {/* Toast Stack */}
@@ -304,6 +344,7 @@ export default function DashboardLayout() {
 
       <AddPanchayatModal />
       <GuidedDemoModal />
+      <MobileServerModal open={serverModalOpen} onClose={() => setServerModalOpen(false)} />
     </div>
   );
 }

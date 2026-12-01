@@ -1,17 +1,30 @@
-const API_BASE = import.meta.env.VITE_API_URL || '';
+export function getApiBaseUrl() {
+  const custom = localStorage.getItem('civicnexus_api_url');
+  if (custom && custom.trim()) return custom.trim().replace(/\/+$/, '');
+  return import.meta.env.VITE_API_URL || '';
+}
+
+export function setApiBaseUrl(url) {
+  if (!url || !url.trim()) {
+    localStorage.removeItem('civicnexus_api_url');
+  } else {
+    localStorage.setItem('civicnexus_api_url', url.trim().replace(/\/+$/, ''));
+  }
+}
 
 function getRoleHeader() {
   return localStorage.getItem('civicnexus_role') || 'Administrator';
 }
 
 async function request(path, options = {}) {
+  const base = getApiBaseUrl();
   const headers = {
     'X-Civic-Role': getRoleHeader(),
     ...(options.body instanceof FormData ? undefined : { 'Content-Type': 'application/json' }),
     ...options.headers,
   };
 
-  const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  const res = await fetch(`${base}${path}`, { ...options, headers });
   if (!res.ok) {
     let errText = `HTTP ${res.status}`;
     try {

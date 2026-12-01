@@ -1,0 +1,14 @@
+{
+  "appId": "in.civicnexus.panchayat",
+  "appName": "CIVICNEXUS",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "plugins": {
+    "Camera": {
+      "presentationStyle": "fullscreen"
+    }
+  }
+}

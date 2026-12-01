@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Users, Send, CheckCircle2, MapPin } from 'lucide-react';
+import { Users, Send, CheckCircle2, MapPin, Camera, Navigation } from 'lucide-react';
 import { api } from '../services/api';
 import { useCivic } from '../context/CivicContext';
 import { HonestyBadge } from '../components/HonestyBadge';
+import { captureFieldPhoto, getCurrentGpsCoordinates, isNativeMobile } from '../services/nativeBridge';
 
 const PIPELINE_STAGES = ['Submitted', 'AI Analysed', 'Prioritised', 'Assigned', 'In Progress', 'Verification', 'Resolved'];
 const CATS = ['Auto', 'Drainage', 'Water', 'Roads', 'Street Lighting', 'Sanitation', 'Waste', 'Public Safety', 'Education', 'Health', 'Welfare', 'Livelihood', 'Infrastructure'];
@@ -15,7 +16,9 @@ export default function CitizenPortalPage() {
   const [description, setDescription] = useState('');
   const [ward, setWard] = useState('Ward 3');
   const [locationText, setLocationText] = useState('');
+  const [gpsCoords, setGpsCoords] = useState(null);
   const [photoName, setPhotoName] = useState('');
+  const [photoPreview, setPhotoPreview] = useState(null);
   const [consent, setConsent] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [lastResult, setLastResult] = useState(null);
@@ -23,6 +26,29 @@ export default function CitizenPortalPage() {
   useEffect(() => {
     api.getIssues(selectedPanchayatId).then((list) => setIssues(list.slice(0, 12)));
   }, [selectedPanchayatId, refreshTick]);
+
+  const handleUseGps = async () => {
+    try {
+      const coords = await getCurrentGpsCoordinates();
+      setGpsCoords(coords);
+      addToast(`GPS locked: ${coords.latitude}, ${coords.longitude}`, 'success');
+    } catch (err) {
+      addToast(err.message, 'error');
+    }
+  };
+
+  const handleNativeCamera = async () => {
+    try {
+      const res = await captureFieldPhoto();
+      if (res) {
+        setPhotoName(res.filename);
+        setPhotoPreview(res.dataUrl);
+        addToast('Field photo captured via device camera', 'success');
+      }
+    } catch (err) {
+      addToast(err.message, 'error');
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -38,6 +64,8 @@ export default function CitizenPortalPage() {
         category,
         description,
         location_text: locationText || `${ward} Habitation`,
+        latitude: gpsCoords?.latitude ?? null,
+        longitude: gpsCoords?.longitude ?? null,
         consent_given: consent,
         photo_name: photoName || null,
       });
@@ -45,6 +73,8 @@ export default function CitizenPortalPage() {
       setDescription('');
       setLocationText('');
       setPhotoName('');
+      setPhotoPreview(null);
+      setGpsCoords(null);
       addToast(`Report ${res.issue.issue_id} submitted & scored (${res.priority.score}/100)`, 'success');
       triggerRefresh();
     } catch (err) {
@@ -108,19 +138,39 @@ export default function CitizenPortalPage() {
               />
             </div>
 
-            <div>
-              <label className="block font-semibold text-slate-700 mb-1">Location / Street</label>
-              <input value={locationText} onChange={(e) => setLocationText(e.target.value)} placeholder="e.g. Near Government School" className="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            <div className="space-y-1.5">
+              <label className="block font-semibold text-slate-700">Location / Street &amp; GPS</label>
+              <div className="flex gap-2">
+                <input value={locationText} onChange={(e) => setLocationText(e.target.value)} placeholder="e.g. Near Government School" className="flex-1 px-3 py-2 border border-slate-300 rounded-lg" />
+                <button type="button" onClick={handleUseGps} className="btn-secondary text-xs py-2 px-3 inline-flex items-center gap-1 shrink-0">
+                  <Navigation className="w-3.5 h-3.5 text-civic-600" /> Use GPS
+                </button>
+              </div>
+              {gpsCoords && (
+                <div className="text-[11px] font-semibold text-emerald-700">
+                  GPS Locked: {gpsCoords.latitude}, {gpsCoords.longitude}
+                </div>
+              )}
             </div>
 
-            <div>
-              <label className="block font-semibold text-slate-700 mb-1">Photo (Simulated Attachment)</label>
-              <input
-                type="file"
-                accept=".jpg,.jpeg,.png,.webp"
-                onChange={(e) => setPhotoName(e.target.files?.[0]?.name || '')}
-                className="w-full text-xs text-slate-600"
-              />
+            <div className="space-y-1.5">
+              <label className="block font-semibold text-slate-700">Field Photo</label>
+              <div className="flex flex-wrap items-center gap-2">
+                {isNativeMobile() && (
+                  <button type="button" onClick={handleNativeCamera} className="btn-secondary text-xs py-1.5 px-3 inline-flex items-center gap-1">
+                    <Camera className="w-3.5 h-3.5" /> Take Photo
+                  </button>
+                )}
+                <input
+                  type="file"
+                  accept=".jpg,.jpeg,.png,.webp"
+                  onChange={(e) => setPhotoName(e.target.files?.[0]?.name || '')}
+                  className="text-xs text-slate-600"
+                />
+              </div>
+              {photoPreview && (
+                <img src={photoPreview} alt="Captured field preview" className="h-24 rounded-lg border border-slate-200 object-cover" />
+              )}
             </div>
 
             <label className="flex items-start gap-2 text-[11px] text-slate-600 cursor-pointer">
@@ -160,7 +210,7 @@ export default function CitizenPortalPage() {
           </div>
 
           <div className="card p-5 space-y-3">
-            <h2 className="text-sm font-bold text-slate-900">Track My Reports & Recent Village Issues</h2>
+            <h2 className="text-sm font-bold text-slate-900">Track My Reports &amp; Recent Village Issues</h2>
             <div className="divide-y divide-slate-100">
               {issues.map((i) => (
                 <div key={i.issue_id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
@@ -181,4 +231,3 @@ export default function CitizenPortalPage() {
     </div>
   );
 }
-

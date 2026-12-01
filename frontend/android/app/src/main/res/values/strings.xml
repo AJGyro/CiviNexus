@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CIVICNEXUS</string>
+    <string name="title_activity_main">CIVICNEXUS</string>
+    <string name="package_name">in.civicnexus.panchayat</string>
+    <string name="custom_url_scheme">in.civicnexus.panchayat</string>
+</resources>
