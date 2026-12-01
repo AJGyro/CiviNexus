@@ -46,7 +46,7 @@ export default function WorksPage() {
             <h1 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
               <Building2 className="w-5 h-5 text-civic-600" /> Government Works Module
             </h1>
-            <HonestyBadge type="official" text="PUBLIC WORK SCHEMA" />
+            <HonestyBadge type="synthetic" text="SYNTHETIC TEMPLATES + CSV IMPORTER" />
           </div>
           <p className="text-xs text-slate-600 mt-1">
             Tracks GPDP, Finance Commission, Jal Jeevan Mission, and Tender records with explicit work status.

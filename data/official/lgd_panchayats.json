@@ -15,23 +15,20 @@
     "pincode": "600125",
     "center_lat": 13.0215,
     "center_lng": 80.1443,
-    "population_2011": 2130,
-    "population_note": "Census 2011 Primary Census Abstract (Mowlivakkam revenue village: 2,130; wider Mowlivakkam OG/peri-urban listings note up to 9,294; later transitioned under Mangadu urban boundary).",
-    "households_2011": 2130,
-    "literacy_rate_2011": 82.0,
+    "population_2011": null,
+    "population_note": "Data unavailable (secondary web snippets conflicted between 2,130 and 9,294; requires direct Census PCA / LGD verification; note also later urban transition under Mangadu Municipality).",
+    "households_2011": null,
+    "literacy_rate_2011": null,
     "ward_count": 9,
+    "ward_count_note": "9 spatial wards modelled for GIS prototype; exact statutory ward count requires LGD / State Election Commission confirmation.",
     "constituent_habitations": [
-      "Moulivakkam Main",
-      "Madhanandapuram Border",
-      "Porur Link Road Zone",
-      "Government School Precinct",
-      "Mugalivakkam Approach"
+      "Moulivakkam (Modelled Zone)"
     ],
-    "data_type": "official",
-    "source_name": "Local Government Directory (LGD) & Census of India 2011",
+    "data_type": "unverified_secondary",
+    "source_name": "Secondary Web Indexers (Requires Direct LGD / Census Portal Confirmation)",
     "source_url": "https://lgdirectory.gov.in/",
     "collection_date": "2026-12-01",
-    "verification_status": "verified_official"
+    "verification_status": "unverified_secondary"
   },
   {
     "id": "gp-salamangalam",
@@ -50,22 +47,20 @@
     "center_lat": 12.88696,
     "center_lng": 80.00269,
     "population_2011": 2547,
-    "population_note": "Census 2011 Village Population: 2,547 (Male: 1,285, Female: 1,262, Households: 633, Literacy: 82.30%, SC: 441, ST: 2).",
+    "population_note": "Secondary Census 2011 summary (2,547 pop, 633 households, 82.30% literacy) — requires direct verification on censusindia.gov.in / LGD.",
     "households_2011": 633,
     "literacy_rate_2011": 82.3,
     "ward_count": 9,
+    "ward_count_note": "9 spatial wards modelled for GIS prototype; exact statutory ward count requires LGD / State Election Commission confirmation.",
     "constituent_habitations": [
       "Salamangalam",
       "Nariyambakkam",
-      "Sirumathur",
-      "Salamangalam Colony",
-      "Balaji Nagar & Lakshmi Nagar"
+      "Sirumathur"
     ],
-    "data_type": "official",
-    "source_name": "Local Government Directory (LGD), Census 2011 & TN Rural Development",
+    "data_type": "unverified_secondary",
+    "source_name": "Secondary Census/LGD Indexers (Requires Direct LGD / Census Portal Confirmation)",
     "source_url": "https://lgdirectory.gov.in/",
     "collection_date": "2026-12-01",
-    "verification_status": "verified_official"
+    "verification_status": "unverified_secondary"
   }
 ]
-

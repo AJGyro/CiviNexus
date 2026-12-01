@@ -2,32 +2,32 @@
   {
     "id": "src-lgd",
     "source_name": "Local Government Directory (LGD)",
-    "source_type": "Official Government Source",
+    "source_type": "Official Government Source (Secondary Lookup)",
     "reference_url": "https://lgdirectory.gov.in/",
     "collection_date": "2026-12-01",
-    "data_categories": "State/District/Block/Gram Panchayat codes (State 33, District 528, Block 6484, Moulivakkam 224091, Salamangalam 224102), administrative hierarchy",
-    "verification_status": "verified_official",
-    "notes": "Verified public administrative codes and Tamil Nadu rural block hierarchy."
+    "data_categories": "State/District/Block/Gram Panchayat codes (State 33, District 528, Block 6484, Moulivakkam 224091, Salamangalam 224102)",
+    "verification_status": "unverified_secondary",
+    "notes": "Retrieved via secondary web indexers on 2026-12-01; confirm directly on lgdirectory.gov.in before final submission."
   },
   {
     "id": "src-census",
     "source_name": "Census of India 2011 (Primary Census Abstract)",
-    "source_type": "Official Government Source",
+    "source_type": "Official Government Source (Secondary Lookup)",
     "reference_url": "https://censusindia.gov.in/",
     "collection_date": "2026-12-01",
-    "data_categories": "Baseline population, households, literacy rate, SC/ST demographic counts",
-    "verification_status": "verified_official",
-    "notes": "2011 Census baseline; newer post-2011 demographic updates are marked unavailable where not officially released."
+    "data_categories": "Salamangalam 2011 baseline (2,547 pop, 633 households, 82.30% literacy); Moulivakkam figures marked Data unavailable due to conflicting secondary snippets",
+    "verification_status": "unverified_secondary",
+    "notes": "Requires direct verification against official Census 2011 PCA tables."
   },
   {
     "id": "src-egramswaraj",
     "source_name": "eGramSwaraj (Ministry of Panchayati Raj)",
-    "source_type": "Official Government Source",
+    "source_type": "Prototype / Synthetic Seed + Official CSV Importer",
     "reference_url": "https://egramswaraj.gov.in/",
     "collection_date": "2026-12-01",
-    "data_categories": "Panchayat Development Plans (GPDP), development works, funding sources, work progress",
-    "verification_status": "portal_reference_template",
-    "notes": "No public unauthenticated JSON API; ingestion pipeline supports direct GPDP CSV/XLS export upload while locally seeded works follow official eGramSwaraj schema as reference baseline."
+    "data_categories": "GPDP development works & asset schema",
+    "verification_status": "synthetic_template",
+    "notes": "Seeded works (DEMO-WORK-*) are synthetic examples. Upload real eGramSwaraj GPDP CSV exports via the Government Works page to mark them official_csv_imported."
   },
   {
     "id": "src-datagov",
@@ -35,49 +35,49 @@
     "source_type": "Official Government Source",
     "reference_url": "https://data.gov.in/",
     "collection_date": "2026-12-01",
-    "data_categories": "Panchayat infrastructure, rural development metrics, block-level public datasets",
+    "data_categories": "Panchayat infrastructure & rural development API connector",
     "verification_status": "api_key_configurable",
-    "notes": "Live REST ingestion activates when DATA_GOV_API_KEY is supplied via environment variables; never hard-coded."
+    "notes": "Live REST ingestion activates when DATA_GOV_API_KEY is supplied via environment variables."
   },
   {
     "id": "src-tenders",
     "source_name": "Tamil Nadu Government Tender Portal",
-    "source_type": "Official Government Source",
+    "source_type": "Prototype / Synthetic Seed",
     "reference_url": "https://tntenders.gov.in/",
     "collection_date": "2026-12-01",
-    "data_categories": "Public Panchayat union / rural works tenders & estimated values",
-    "verification_status": "portal_reference_template",
-    "notes": "Tender records explicitly retain Tender vs Approved vs In Progress vs Completed status — tender notices are never assumed to be completed works."
+    "data_categories": "Tender vs Approved vs In Progress vs Completed work status distinction",
+    "verification_status": "synthetic_template",
+    "notes": "Seeded tender rows are synthetic examples demonstrating Tender != Completed Work."
   },
   {
     "id": "src-grammanchitra",
     "source_name": "Gram Manchitra (MoPR Spatial Planning GIS)",
-    "source_type": "Official Government Source",
+    "source_type": "Modelled GIS Prototype",
     "reference_url": "https://grammanchitra.gov.in/",
     "collection_date": "2026-12-01",
-    "data_categories": "Village spatial reference context, ward GIS layer schema",
-    "verification_status": "reference_schema",
-    "notes": "Official ward-level shapefiles are local administrative assets; Leaflet map uses verified village centroids with synthetic ward polygon rings."
+    "data_categories": "9 modelled spatial ward zones around village centroids",
+    "verification_status": "prototype_modelled",
+    "notes": "Exact ward counts and shapefiles are restricted local assets; 9-ward grids are modelled for GIS demonstration."
   },
   {
     "id": "src-imd",
     "source_name": "India Meteorological Department (IMD)",
-    "source_type": "Official Government Source",
+    "source_type": "Official Government Source (Secondary Lookup)",
     "reference_url": "https://mausam.imd.gov.in/",
     "collection_date": "2026-12-01",
-    "data_categories": "1991-2020 Monthly Rainfall Normals (Chennai Nungambakkam nearest primary observatory; Oct 300.3mm, Nov 373.6mm)",
-    "verification_status": "verified_official",
-    "notes": "Used by the Predictive Risk Engine alongside synthetic complaint frequency for seasonal flood/drainage risk estimation."
+    "data_categories": "1991-2020 Monthly Rainfall Normals (Chennai Nungambakkam secondary summary); stress factors are model assumptions",
+    "verification_status": "unverified_secondary",
+    "notes": "Confirm directly against IMD Climatological Tables; stress-factor weights are prototype assumptions."
   },
   {
     "id": "src-pai",
     "source_name": "Panchayat Advancement Index (PAI) — Theme 8",
-    "source_type": "Official Government Source",
+    "source_type": "Official Framework Reference",
     "reference_url": "https://pai.gov.in/",
     "collection_date": "2026-12-01",
-    "data_categories": "PAI Theme 8 (Panchayat with Good Governance) SDG localization indicators",
-    "verification_status": "verified_official",
-    "notes": "Frameworks & transparency metrics align directly with PAI Theme 8 good governance assessment."
+    "data_categories": "PAI Theme 8 (Panchayat with Good Governance) alignment",
+    "verification_status": "unverified_secondary",
+    "notes": "Framework alignment reference for good governance."
   },
   {
     "id": "src-synthetic",
@@ -85,9 +85,8 @@
     "source_type": "Prototype / Synthetic Data",
     "reference_url": "local://data/synthetic/synthetic_issues.json",
     "collection_date": "2026-12-01",
-    "data_categories": "360+ simulated citizen complaints (English, Tamil, Hindi), ward clusters, evidence simulations",
+    "data_categories": "380 simulated citizen complaints (English, Tamil, Hindi), ward clusters, evidence simulations",
     "verification_status": "synthetic",
-    "notes": "Individual citizen complaint records are simulated because citizen-level grievance datasets are not publicly downloadable. Clearly tagged data_type='synthetic' across all UI & API responses."
+    "notes": "Individual citizen complaint records are simulated and tagged data_type='synthetic'."
   }
 ]
-

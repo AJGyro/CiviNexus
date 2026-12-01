@@ -1,11 +1,12 @@
 {
-  "station_name": "Chennai Nungambakkam Regional Observatory (Nearest Primary IMD Table for Kundrathur / Kancheepuram)",
-  "baseline_period": "1991-2020 Climatological Normals",
-  "source_name": "India Meteorological Department (IMD)",
+  "station_name": "Chennai Nungambakkam Regional Observatory (Secondary Reference for Kundrathur / Kancheepuram)",
+  "baseline_period": "1991-2020 Climatological Normals (Secondary Summary — Pending Direct IMD Table Verification)",
+  "source_name": "India Meteorological Department (Secondary Web Reference)",
   "source_url": "https://mausam.imd.gov.in/",
   "collection_date": "2026-12-01",
-  "data_type": "official",
-  "verification_status": "verified_official",
+  "data_type": "unverified_secondary",
+  "verification_status": "unverified_secondary",
+  "stress_factors_note": "drainage_stress_factor and water_scarcity_factor are CIVICNEXUS prototype model assumptions, not official IMD values.",
   "ne_monsoon_subdivision_normal_mm": 442.8,
   "monthly_normals": [
     { "month": "Jun", "month_num": 6, "rainfall_mm": 58.8, "season": "Southwest Monsoon", "drainage_stress_factor": 0.35, "water_scarcity_factor": 0.72 },
@@ -13,8 +14,7 @@
     { "month": "Aug", "month_num": 8, "rainfall_mm": 132.8, "season": "Southwest Monsoon", "drainage_stress_factor": 0.62, "water_scarcity_factor": 0.45 },
     { "month": "Sep", "month_num": 9, "rainfall_mm": 146.2, "season": "Pre-NE Transition", "drainage_stress_factor": 0.68, "water_scarcity_factor": 0.40 },
     { "month": "Oct", "month_num": 10, "rainfall_mm": 300.3, "season": "Northeast Monsoon Peak", "drainage_stress_factor": 0.90, "water_scarcity_factor": 0.22 },
-    { "month": "Nov", "month_num": 11, "rainfall_mm": 373.6, "season": "Northeast Monsoon Peak (Wettest Month)", "drainage_stress_factor": 1.00, "water_scarcity_factor": 0.18 },
+    { "month": "Nov", "month_num": 11, "rainfall_mm": 373.6, "season": "Northeast Monsoon Peak", "drainage_stress_factor": 1.00, "water_scarcity_factor": 0.18 },
     { "month": "Dec", "month_num": 12, "rainfall_mm": 182.4, "season": "Northeast Monsoon", "drainage_stress_factor": 0.75, "water_scarcity_factor": 0.25 }
   ]
 }
-

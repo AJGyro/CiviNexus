@@ -46,10 +46,10 @@ export default function OverviewPage() {
   const { panchayat, kpis, category_distribution, development_activity, monthly_trends, ward_distribution, ai_insights } = dashboard;
 
   const kpiList = [
-    { label: 'Population (2011 Census)', value: kpis.population_2011 ? kpis.population_2011.toLocaleString('en-IN') : 'Data unavailable', icon: Users, badge: 'official' },
-    { label: 'Wards', value: kpis.wards ?? 'Data unavailable', icon: Grid3X3, badge: 'official' },
-    { label: 'Government Works', value: kpis.government_works, icon: Building2, badge: 'official' },
-    { label: 'Total Work Value', value: formatINR(kpis.total_work_value_inr), icon: IndianRupee, badge: 'official' },
+    { label: 'Population (2011 Census)', value: kpis.population_2011 ? kpis.population_2011.toLocaleString('en-IN') : 'Data unavailable', icon: Users, badge: panchayat.verification_status === 'verified_official' ? 'official' : 'synthetic', badgeText: panchayat.verification_status === 'verified_official' ? 'OFFICIAL DATA' : 'UNVERIFIED SECONDARY' },
+    { label: 'Wards (GIS Modelled)', value: kpis.wards ?? 'Data unavailable', icon: Grid3X3, badge: 'synthetic', badgeText: 'MODELLED ZONES' },
+    { label: 'Works (Template / CSV)', value: kpis.government_works, icon: Building2, badge: 'synthetic', badgeText: 'SYNTHETIC TEMPLATE' },
+    { label: 'Sample Work Value', value: formatINR(kpis.total_work_value_inr), icon: IndianRupee, badge: 'synthetic', badgeText: 'SYNTHETIC TEMPLATE' },
     { label: 'Open Issues', value: kpis.open_issues, icon: AlertCircle, badge: 'synthetic' },
     { label: 'High Priority', value: kpis.high_priority, icon: Flame, badge: 'ai' },
     { label: 'Recurring Problems', value: kpis.recurring_problems, icon: Repeat, badge: 'ai' },
@@ -63,7 +63,10 @@ export default function OverviewPage() {
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl font-extrabold text-slate-900">{panchayat.name} Gram Panchayat</h1>
-            <HonestyBadge type="official" text="OFFICIAL LGD / CENSUS BASELINE" />
+            <HonestyBadge
+              type={panchayat.verification_status === 'verified_official' ? 'official' : 'synthetic'}
+              text={panchayat.verification_status === 'verified_official' ? 'OFFICIAL LGD / CENSUS' : 'SECONDARY BASELINE (VERIFY ON LGD)'}
+            />
           </div>
           <p className="text-xs text-slate-600">
             LGD Code: <strong>{panchayat.lgd_code || 'Pending'}</strong> • Census 2011 Code: <strong>{panchayat.census_2011_code || 'Data unavailable'}</strong> • {panchayat.block} Block, {panchayat.district} District, {panchayat.state}
@@ -99,7 +102,7 @@ export default function OverviewPage() {
                 </div>
               </div>
               <div>
-                <HonestyBadge type={k.badge} />
+                <HonestyBadge type={k.badge} text={k.badgeText} />
               </div>
             </div>
           );

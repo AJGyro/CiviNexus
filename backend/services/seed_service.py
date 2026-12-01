@@ -108,7 +108,7 @@ def seed_all_data(db: Session, force_reset: bool = False) -> dict:
     panchayats = load_lgd_panchayats()
     all_wards_by_gp: dict[str, list[dict]] = {}
     for gp in panchayats:
-        gp_fields = {k: v for k, v in gp.items() if k != "constituent_habitations"}
+        gp_fields = {k: v for k, v in gp.items() if k not in ("constituent_habitations", "ward_count_note")}
         db.add(orm.Panchayat(**gp_fields))
         for idx, hab in enumerate(gp.get("constituent_habitations", []), start=1):
             db.add(orm.Village(id=f"{gp['id']}-v{idx}", panchayat_id=gp["id"], name=hab, lgd_code=gp.get("census_2011_code")))
