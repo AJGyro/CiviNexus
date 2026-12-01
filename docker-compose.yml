@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: civicnexus
+      POSTGRES_PASSWORD: civicnexus_dev_password
+      POSTGRES_DB: civicnexus
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/database/schema_postgis.sql:/docker-entrypoint-initdb.d/02_postgis.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U civicnexus"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://civicnexus:civicnexus_dev_password@db:5432/civicnexus
+      DATA_GOV_API_KEY: ${DATA_GOV_API_KEY:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      VITE_API_URL: http://localhost:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+

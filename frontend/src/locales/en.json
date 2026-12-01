@@ -1,0 +1,33 @@
+{
+  "appTitle": "CIVICNEXUS",
+  "appSubtitle": "AI-Driven Predictive Panchayat Governance",
+  "honestyNotice": "Government baseline information is obtained from publicly available official sources. Individual grievance records shown in the prototype are simulated because citizen-level complaint data is not publicly available.",
+  "launchDemo": "LAUNCH CIVICNEXUS DEMO",
+  "reportProblem": "Report a Problem",
+  "nav": {
+    "overview": "Overview",
+    "issues": "Problem Intelligence",
+    "priority": "Priority Queue",
+    "recurring": "Recurring Problems",
+    "map": "Hotspot Map",
+    "predictions": "Predictive Risk",
+    "resolver": "Resolver Matching",
+    "works": "Government Works",
+    "devInsights": "Development Insights",
+    "evidence": "Evidence Verification",
+    "reports": "Village Priority Report",
+    "citizen": "Citizen Portal",
+    "ngo": "NGO / CSR Portal",
+    "public": "Public Transparency",
+    "bounty": "Bounty Board (Optional)",
+    "contacts": "Emergency & Contacts",
+    "sources": "Data Sources",
+    "limitations": "Limitations"
+  },
+  "badges": {
+    "official": "OFFICIAL DATA",
+    "ai": "CIVICNEXUS AI ANALYSIS",
+    "synthetic": "PROTOTYPE / SYNTHETIC DATA"
+  }
+}
+
