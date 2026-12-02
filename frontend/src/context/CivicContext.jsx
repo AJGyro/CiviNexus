@@ -17,7 +17,6 @@ export function CivicProvider({ children }) {
   const [role, setRoleState] = useState(() => localStorage.getItem('civicnexus_role') || 'Administrator');
   const [lang, setLang] = useState('en');
   const [toasts, setToasts] = useState([]);
-  const [demoOpen, setDemoOpen] = useState(false);
   const [addPanchayatOpen, setAddPanchayatOpen] = useState(false);
   const [refreshTick, setRefreshTick] = useState(0);
 
@@ -68,16 +67,6 @@ export function CivicProvider({ children }) {
     setRefreshTick((t) => t + 1);
   }, []);
 
-  const handleResetDemo = useCallback(async () => {
-    try {
-      await api.resetDemo();
-      addToast('Database reset to verified official baseline + 380 synthetic prototype records', 'success');
-      triggerRefresh();
-    } catch (err) {
-      addToast(`Reset failed: ${err.message}`, 'error');
-    }
-  }, [addToast, triggerRefresh]);
-
   const t = LOCALES[lang] || LOCALES.en;
   const currentPanchayat = panchayats.find((p) => p.id === selectedPanchayatId) || dashboard?.panchayat || null;
 
@@ -98,13 +87,10 @@ export function CivicProvider({ children }) {
         t,
         toasts,
         addToast,
-        demoOpen,
-        setDemoOpen,
         addPanchayatOpen,
         setAddPanchayatOpen,
         refreshTick,
         triggerRefresh,
-        handleResetDemo,
       }}
     >
       {children}
