@@ -93,5 +93,4 @@ export const api = {
   createBounty: (payload) => request('/api/bounties', { method: 'POST', body: JSON.stringify(payload) }),
   applyBounty: (payload) => request('/api/bounties/apply', { method: 'POST', body: JSON.stringify(payload) }),
   verifyBounty: (bountyId) => request(`/api/bounties/${encodeURIComponent(bountyId)}/verify`, { method: 'POST' }),
-  resetDemo: () => request('/api/demo/reset', { method: 'POST' }),
 };

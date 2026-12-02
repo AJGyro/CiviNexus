@@ -19,8 +19,6 @@ import {
   Phone,
   Database,
   AlertCircle,
-  Play,
-  RotateCcw,
   Plus,
   Menu,
   X,
@@ -30,7 +28,6 @@ import {
 import { useCivic } from '../context/CivicContext';
 import { HonestyBanner } from '../components/HonestyBadge';
 import AddPanchayatModal from '../components/AddPanchayatModal';
-import GuidedDemoModal from '../components/GuidedDemoModal';
 import MobileServerModal from '../components/MobileServerModal';
 
 export default function DashboardLayout() {
@@ -45,9 +42,7 @@ export default function DashboardLayout() {
     setLang,
     t,
     toasts,
-    setDemoOpen,
     setAddPanchayatOpen,
-    handleResetDemo,
     backendError,
   } = useCivic();
 
@@ -107,22 +102,9 @@ export default function DashboardLayout() {
         </button>
       </div>
 
-      <div className="p-3 border-b border-slate-200 bg-slate-50/70 space-y-2">
-        <button
-          onClick={() => {
-            setMobileNav(false);
-            setDemoOpen(true);
-          }}
-          className="w-full btn-primary text-xs py-2.5 flex items-center justify-center gap-1.5"
-        >
-          <Play className="w-3.5 h-3.5 fill-current" />
-          {t.launchDemo}
-        </button>
-      </div>
-
       <nav className="flex-1 overflow-y-auto p-3 space-y-4">
         {navGroups.map((grp) => {
-          const visible = grp.items.filter((i) => i.roles.includes(role));
+          const visible = grp.items;
           if (!visible.length) return null;
           return (
             <div key={grp.title}>
@@ -271,14 +253,6 @@ export default function DashboardLayout() {
                 <span className="hidden xl:inline">Server</span>
               </button>
 
-              <button
-                onClick={handleResetDemo}
-                className="btn-secondary text-xs py-1.5 px-2.5 inline-flex items-center gap-1"
-                title="Reset Demo Database"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Reset</span>
-              </button>
             </div>
           </div>
         </header>
@@ -343,7 +317,6 @@ export default function DashboardLayout() {
       </div>
 
       <AddPanchayatModal />
-      <GuidedDemoModal />
       <MobileServerModal open={serverModalOpen} onClose={() => setServerModalOpen(false)} />
     </div>
   );

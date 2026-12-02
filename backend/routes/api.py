@@ -17,7 +17,6 @@ from backend.ai.resolver import match_resolver
 from backend.ai.evidence import calculate_evidence_confidence
 from backend.ai.reports import generate_village_priority_report
 from backend.gis.spatial import generate_hotspots
-from backend.services.seed_service import seed_all_data
 from backend.services.security import (
     create_demo_token,
     rate_limit_guard,
@@ -880,7 +879,5 @@ def verify_bounty(bounty_id: str, db: Session = Depends(get_db), _role: str = De
     return {"status": "Verified", "bounty_id": b.id}
 
 
-@router.post("/demo/reset")
-def reset_demo_database(db: Session = Depends(get_db)):
-    return seed_all_data(db, force_reset=True)
+
 
